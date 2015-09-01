@@ -8,3 +8,4 @@
 - Easy Menu <=(decode)== Captured command line output string (when evaluating dynamic menu)
 - (raw) Command line output (when running command)
 - Easy Menu ==(encode)=> Console output
+- Easy Menu ==(encode)=> System log
