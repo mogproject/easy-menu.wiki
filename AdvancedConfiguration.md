@@ -1,9 +1,7 @@
 Advanced Configuration
 ====
 
---------------
-Meta Variables
---------------
+## Meta Variables
 
 You can overwrite options by writing ``meta`` variables in the root configuration file.
 
@@ -11,4 +9,6 @@ You can overwrite options by writing ``meta`` variables in the root configuratio
 |:---                     |:---                                   |
 | work_dir                | Path to the working directory         |
 
+## Template menu
 
+You can write jinja2 template notation.
