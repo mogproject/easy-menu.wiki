@@ -42,7 +42,17 @@ meta:                                    # root menu level (global) setting
 
 ## Template Menu
 
-You can write jinja2 template notation by default.
+You can write [jinja2](http://jinja.pocoo.org/) template notation by default.
+
+[example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_template.yml):
+```
+{% set cmd = 'echo' %}
+---
+Main Menu:
+{% for i in [1, 2, 3] %}
+  - Menu {{ i }}: {{ cmd }} {{ i }}
+{% endfor %}
+```
 
 ## Eval Caching
 
