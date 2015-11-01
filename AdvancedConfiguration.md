@@ -11,11 +11,12 @@ You can specify options by writing ``meta`` variables in the menu level, or comm
 | env               | dict      | Environment variables                 |
 | lock              | boolean   | (to be implemented)                   |
 
-[example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_command_env.yml)
+[example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_command_env.yml):
 ```
 Main Menu:
   - menu 1:
-    - echo $ENV1 $ENV2 $ENV3:            # command level setting (Don't forget the trailing comma!)
+    - echo $ENV1 $ENV2 $ENV3:            # command level setting
+                                         # (Don't miss the trailing comma!)
         work_dir: /path/to/work2         # work_dir will be overwritten
         env:                             # env will be merged with parent's
           ENV1: VAL9
