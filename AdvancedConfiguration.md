@@ -59,6 +59,8 @@ Main Menu:
 You can specify `cache` option to `eval` section. Set time to preserve command result in seconds.
 If you want to clear cache explicitly, use `--clear-cache` option for the command line option.
 
+Note: Cache files are stored under the directory `~/.easy-menu/eval`.
+
 [example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_dynamic_cache.yml):
 ```
 ---
