@@ -11,10 +11,48 @@ You can specify options by writing ``meta`` variables in the menu level, or comm
 | env               | dict      | Environment variables                 |
 | lock              | boolean   | (to be implemented)                   |
 
+[example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_command_env.yml)
+```
+Main Menu:
+  - menu 1:
+    - echo $ENV1 $ENV2 $ENV3:            # command level setting (Don't forget the trailing comma!)
+        work_dir: /path/to/work2         # work_dir will be overwritten
+        env:                             # env will be merged with parent's
+          ENV1: VAL9
+          ENV3: VAL3
+    - echo $ENV1 $ENV2
+  - Sub Menu:
+    - menu 2: echo $ENV1 $ENV2 $ENV4
+    - menu 3:
+      - echo $ENV1 $ENV2 $ENV3 $ENV4:    # command level setting
+          env:
+            ENV3: VAL7
+      - echo $ENV1 $ENV2 $ENV3 $ENV4     # settings are individual to each command
+    meta:                                # sub menu level setting
+      env:
+        ENV2: VAL8
+        ENV4: VAL4
+meta:                                    # root menu level (global) setting
+  work_dir: /path/to/work
+  env:
+    ENV1: VAL1
+    ENV2: VAL2
+```
+
 ## Template Menu
 
-You can write jinja2 template notation.
+You can write jinja2 template notation by default.
 
-## Command Result Caching
+## Eval Caching
 
-(to be implemented)
+You can specify `cache` option to `eval` section. Set time to preserve command result in seconds.
+If you want to clear cache explicitly, use `--clear-cache` option for the command line option.
+
+[example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_dynamic_cache.yml):
+```
+---
+Main Menu:
+  - Menu 1: echo 1
+  - eval: "echo '{\"Sub Menu\": [{\"Menu 2\": \"echo 2\"}, {\"Menu 3\": \"echo 3\"}]}'"
+    cache: 3600    # time to preserve cache in SECONDS
+```
