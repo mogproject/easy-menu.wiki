@@ -16,7 +16,7 @@ You can specify options by writing ``meta`` variables in the menu level, or comm
 Main Menu:
   - menu 1:
     - echo $ENV1 $ENV2 $ENV3:            # command level setting
-                                         # (Don't miss the trailing comma!)
+                                         # (Don't miss the trailing colon!)
         work_dir: /path/to/work2         # work_dir will be overwritten
         env:                             # env will be merged with parent's
           ENV1: VAL9
