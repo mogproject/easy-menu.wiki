@@ -3,13 +3,15 @@ Advanced Configuration
 
 ## Meta Variables
 
-You can specify options by writing ``meta`` variables in the menu level, or command level.
+You can specify options by writing `meta` variables in the menu level, or command level.
 
 | Option            | Type      | Description                           |
 |:---               |:---       |:---                                   |
 | work_dir          | String    | Path to the working directory         |
 | env               | dict      | Environment variables                 |
 | lock              | boolean   | Enables duplicate check               |
+
+Note: If `lock` option is enabled, process information is stored under the directory `~/.easy-menu/pid`.
 
 [example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_command_env.yml):
 ```
