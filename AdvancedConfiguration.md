@@ -9,7 +9,7 @@ You can specify options by writing ``meta`` variables in the menu level, or comm
 |:---               |:---       |:---                                   |
 | work_dir          | String    | Path to the working directory         |
 | env               | dict      | Environment variables                 |
-| lock              | boolean   | (to be implemented)                   |
+| lock              | boolean   | Enables duplicate check               |
 
 [example](https://github.com/mogproject/easy-menu/blob/master/tests/resources/with_command_env.yml):
 ```
@@ -21,6 +21,7 @@ Main Menu:
         env:                             # env will be merged with parent's
           ENV1: VAL9
           ENV3: VAL3
+        lock: yes                        # if already running, warn it
     - echo $ENV1 $ENV2
   - Sub Menu:
     - menu 2: echo $ENV1 $ENV2 $ENV4
@@ -33,6 +34,7 @@ Main Menu:
       env:
         ENV2: VAL8
         ENV4: VAL4
+      lock: yes
 meta:                                    # root menu level (global) setting
   work_dir: /path/to/work
   env:
