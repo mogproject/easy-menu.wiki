@@ -76,7 +76,7 @@ Main Menu:
 
 ## Dynamic EC2 Login Menu
 
-Do you use Easy Menu in the AWS EC2 instances? If you have set up AWS Command Line Interface (>=1.3), the following script will help you create the dynamic login menu.
+Do you use Easy Menu in the AWS EC2 instances? If you have set up [AWS Command Line Interface](https://aws.amazon.com/cli/) (>=1.3), the following script will help you create the dynamic login menu.
 
 - Store a bash script like this in your server.
 
@@ -114,7 +114,7 @@ done
 echo ']}'
 ```
 
-The output is like this.
+The output will be like this.
 
 ```
 {"Server Login":[
@@ -132,4 +132,4 @@ Then, add `eval` field to your configuration file.
     cache: 3600
 ```
 
-In this case, the command result will be cached for one hour (=3,600sec).
+In this case, the result of the command will be cached for one hour (=3,600sec).
