@@ -73,3 +73,63 @@ Main Menu:
   - eval: "echo '{\"Sub Menu\": [{\"Menu 2\": \"echo 2\"}, {\"Menu 3\": \"echo 3\"}]}'"
     cache: 3600    # time to preserve cache in SECONDS
 ```
+
+## Dynamic EC2 Login Menu
+
+Do you use Easy Menu in the AWS EC2 instances? If you have set up AWS Command Line Interface (>=1.3), the following script will help you create the dynamic login menu.
+
+- Store a bash script like this in your server.
+
+`scripts/create_ec2_menu.sh`
+
+```bash
+#!/bin/bash
+# Create EC2 login menu for Easy Menu
+
+set -e
+
+SSH_USER='ec2-user'              # Rewrite to your actual user.
+SSH_KEY='path/to/key.pem'        # Rewrite to your actual path to the SSH key file.
+SSH_OPTS='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -t'
+AWS_EC2_REGION='ap-northeast-1'  # Rewrite to your actual region.
+
+AWS="aws --region ${AWS_EC2_REGION}"
+SSH="ssh ${SSH_OPTS} -i ${SSH_KEY} -l ${SSH_USER}"
+
+filters='Name=instance-state-name,Values=running'
+
+query='Reservations[].Instances[?not_null(Tags[?Key==`Name`].Value)][]'
+query="${query}"'.[PrivateIpAddress,Tags[?Key==`Name`].Value|[0]]'
+query='sort_by('"${query}"', &[1])'
+
+echo '{"Server Login":['
+comma=
+$AWS ec2 describe-instances --filters "${filters}" --output text --query "${query}" | while IFS= read -r line; do
+    arr=(${line})
+    name="${arr[1]}"
+    local_ip="${arr[0]}"
+    echo "${comma}"'{"'"${name}"'":"'"${SSH} ${local_ip}"'"}'
+    comma=','
+done
+echo ']}'
+```
+
+The output is like this.
+
+```
+{"Server Login":[
+{"aaa-01":"ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -t -i path/to/key.pem -l ec2-user 172.31.xxx.xxx"}
+,{"aaa-02":"ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -t -i path/to/key.pem -l ec2-user 172.31.xxx.xxx"}
+,{"bbb-01":"ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -t -i path/to/key.pem -l ec2-user 172.31.xxx.xxx"}
+,{"bbb-02":"ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -t -i path/to/key.pem -l ec2-user 172.31.xxx.xxx"}
+]}
+```
+
+Then, add `eval` field to your configuration file.
+
+```
+  - eval: "scripts/create_ec2_menu.sh"
+    cache: 3600
+```
+
+In this case, the command result will be cached for one hour (=3,600sec).
